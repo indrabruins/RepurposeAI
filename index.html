@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Repurposer</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 2rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { 
+            text-align: center; 
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #888; margin-bottom: 2rem; }
+        
+        .input-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        label { display: block; margin-bottom: 0.5rem; color: #aaa; }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            color: #fff;
+            font-size: 1rem;
+            resize: vertical;
+        }
+        textarea:focus { outline: none; border-color: #7c3aed; }
+        
+        .formats {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .format-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .format-btn:hover { background: rgba(255,255,255,0.2); }
+        .format-btn.selected {
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            border: none;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+        }
+        .generate-btn:hover { transform: scale(1.02); }
+        
+        .results { display: grid; gap: 1rem; }
+        .result-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .result-card h3 {
+            color: #00d4ff;
+            margin-bottom: 0.75rem;
+            text-transform: capitalize;
+        }
+        .result-card p { white-space: pre-wrap; line-height: 1.6; }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+        }
+        
+        .stats {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AI Content Repurposer</h1>
+        <p class="subtitle">Turn one piece of content into tweets, LinkedIn, newsletters & more</p>
+        
+        <div class="input-section">
+            <label>Your Content (blog post, article, transcript)</label>
+            <textarea id="contentInput" placeholder="Paste your content here..."></textarea>
+            
+            <label style="margin-top: 1rem;">Output Formats</label>
+            <div class="formats">
+                <button class="format-btn selected" data-format="tweets">🐦 Tweets</button>
+                <button class="format-btn selected" data-format="linkedin">💼 LinkedIn</button>
+                <button class="format-btn selected" data-format="newsletter">📧 Newsletter</button>
+                <button class="format-btn" data-format="video_script">🎬 Video Script</button>
+            </div>
+            
+            <button class="generate-btn" onclick="generate()">Generate Repurposed Content</button>
+        </div>
+        
+        <div id="results" class="results"></div>
+        
+        <p class="stats">Built with OpenClaw + Claude API</p>
+    </div>
+    
+    <script>
+        const formats = {
+            tweets: '🐦 Tweets (3-5 engaging tweets)',
+            linkedin: '💼 LinkedIn Post (professional)',
+            newsletter: '📧 Newsletter (2-3 paragraph summary)',
+            video_script: '🎬 Video Script (60-second)'
+        };
+        
+        // Format button toggle
+        document.querySelectorAll('.format-btn').forEach(btn => {
+            btn.addEventListener('click', () => btn.classList.toggle('selected'));
+        });
+        
+        async function generate() {
+            const content = document.getElementById('contentInput').value.trim();
+            if (!content) {
+                alert('Please enter some content to repurpose');
+                return;
+            }
+            
+            const selectedFormats = [...document.querySelectorAll('.format-btn.selected')]
+                .map(b => b.dataset.format);
+            
+            if (selectedFormats.length === 0) {
+                alert('Please select at least one format');
+                return;
+            }
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="loading">🤖 AI is repurposing your content...</div>';
+            
+            // Call API (placeholder - connect to actual backend)
+            try {
+                const response = await fetch('/api/repurpose', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ content, formats: selectedFormats })
+                });
+                
+                const data = await response.json();
+                displayResults(data);
+            } catch (e) {
+                // Demo mode - show placeholder
+                displayResultsDemo(selectedFormats);
+            }
+        }
+        
+        function displayResults(results) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = Object.entries(results).map(([format, content]) => `
+                <div class="result-card">
+                    <h3>${formats[format]}</h3>
+                    <p>${content}</p>
+                </div>
+            `).join('');
+        }
+        
+        function displayResultsDemo(formats) {
+            const demoData = {
+                tweets: "🔥 5 fitness tips that changed my life:\n\n1. Sleep 8 hours\n2. Protein first\n3. Walk 10k steps\n4. Lift heavy\n5. Consistency > intensity\n\nWhich one's hardest for you? 👇\n\n#Fitness #HealthTips",
+                
+                linkedin: "Most people overcomplicate fitness. Here's the truth:\n\n→ Sleep beats supplements\n→ Walking beats running\n→ Consistency beats intensity\n\nI've helped 500+ clients get results by simplifying their approach. The basics work.\n\nWhat's one fitness myth you believed? Drop it in the comments 👇\n\n#Fitness #Health #PersonalTraining",
+                
+                newsletter: "Hey! Here's what I learned about fitness this week:\n\nThe biggest mistake people make is trying to do too much. They buy all the supplements, follow complicated programs, and burn out in 2 weeks.\n\nThe secret? Start simple. Walk more. Sleep 8 hours. Eat protein first. Add complexity only when the basics become automatic.\n\nSimple beats complicated.\n\n—",
+                
+                video_script: "[HOOK - 5 sec]\nYou're doing fitness wrong. Here's why.\n\n[VALUE - 45 sec]\nMost people overcomplicate getting fit. They think they need:\n- Expensive supplements\n- Complicated workout programs\n- Fancy equipment\n\nBut the truth is simpler. Sleep. Walk. Protein. Consistency.\n\nI've seen it work for 500+ clients. The basics beat the bells and whistles every time.\n\n[CTA - 10 sec]\nSave this. Share it. Start simple.\n\nSubscribe for more fitness truth."
+            };
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = formats.map(f => `
+                <div class="result-card">
+                    <h3>${formats[f]}</h3>
+                    <p>${demoData[f] || '[Content would be generated here]'}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
