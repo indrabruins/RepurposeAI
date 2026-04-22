@@ -17,54 +17,102 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: var(--dark); color: white; }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-        
-        nav { position: fixed; top: 0; width: 100%; background: rgba(15,23,42,0.95); backdrop-filter: blur(20px); z-index: 100; }
+
+        nav { position: fixed; top: 0; width: 100%; background: rgba(15,23,42,0.95); backdrop-filter: blur(20px); z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
         .logo { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .nav-links { display: flex; gap: 32px; }
-        .nav-links a { color: #94a3b8; text-decoration: none; font-weight: 500; }
-        
+        .nav-links a { color: #94a3b8; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: white; }
+
         .hero { padding: 160px 0 100px; text-align: center; position: relative; }
-        .hero::before { content: ''; position: absolute; top: 30%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 70%); }
+        .hero::before { content: ''; position: absolute; top: 30%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 70%); pointer-events: none; }
         .hero-badge { display: inline-block; background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.3); padding: 8px 16px; border-radius: 100px; font-size: 14px; color: #a78bfa; margin-bottom: 24px; }
         .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; margin-bottom: 20px; line-height: 1.1; }
         .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero p { font-size: 20px; color: #94a3b8; max-width: 600px; margin: 0 auto 40px; }
-        .hero-buttons { display: flex; gap: 16px; justify-content: center; }
-        
-        .btn { padding: 16px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        .btn { padding: 16px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; font-size: 16px; transition: opacity 0.2s, transform 0.2s; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
         .btn-primary { background: var(--gradient); color: white; }
         .btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
-        
+        .btn-ghost { background: transparent; color: #94a3b8; border: 1px solid rgba(255,255,255,0.15); }
+
         .features { padding: 100px 0; }
         .section-header { text-align: center; margin-bottom: 60px; }
         .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; margin-bottom: 16px; }
         .section-header p { color: #94a3b8; font-size: 18px; }
         .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-        .feature-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; }
+        .feature-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; transition: border-color 0.2s, transform 0.2s; }
+        .feature-card:hover { border-color: rgba(139,92,246,0.4); transform: translateY(-2px); }
         .feature-icon { width: 48px; height: 48px; background: rgba(139,92,246,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
         .feature-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
         .feature-card p { color: #94a3b8; }
-        
+
+        .try-it { padding: 100px 0; background: #1e293b; }
+        .try-it-inner { max-width: 700px; margin: 0 auto; }
+        .try-it h2 { font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+        .try-it p { color: #94a3b8; text-align: center; margin-bottom: 40px; }
+        .try-form { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #e2e8f0; }
+        .form-group textarea, .form-group select { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: #1e293b; color: white; font-size: 15px; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; }
+        .form-group textarea:focus, .form-group select:focus { border-color: #8b5cf6; }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-group select { cursor: pointer; }
+        .formats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+        .format-chip { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: #1e293b; cursor: pointer; transition: all 0.15s; font-size: 14px; color: #cbd5e1; }
+        .format-chip:hover { border-color: #8b5cf6; color: white; }
+        .format-chip.selected { border-color: #8b5cf6; background: rgba(139,92,246,0.15); color: white; }
+        .format-chip input { display: none; }
+        .btn-try { width: 100%; justify-content: center; font-size: 17px; padding: 18px 32px; background: var(--gradient); }
+        .results-box { margin-top: 32px; display: none; }
+        .results-box.visible { display: block; }
+        .result-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+        .result-card h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #8b5cf6; margin-bottom: 12px; font-weight: 600; }
+        .result-card pre { white-space: pre-wrap; word-break: break-word; font-size: 14px; line-height: 1.6; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+        .error-msg { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; padding: 16px 20px; border-radius: 10px; font-size: 14px; margin-top: 16px; display: none; }
+        .error-msg.visible { display: block; }
+        .loading { display: none; align-items: center; gap: 10px; justify-content: center; padding: 20px; color: #a78bfa; font-size: 15px; }
+        .loading.visible { display: flex; }
+        .loading-dot { width: 8px; height: 8px; background: #8b5cf6; border-radius: 50%; animation: bounce 1.2s infinite; }
+        .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
         .pricing { padding: 100px 0; background: #1e293b; }
-        .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
-        .pricing-card { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; position: relative; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; align-items: start; }
+        .pricing-card { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; position: relative; transition: border-color 0.2s; }
+        .pricing-card:hover { border-color: rgba(255,255,255,0.2); }
         .pricing-card.featured { border-color: #8b5cf6; }
-        .pricing-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gradient); padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+        .pricing-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gradient); padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .pricing-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
         .pricing-price { font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; }
-        .pricing-price span { font-size: 16px; color: #64748b; }
+        .pricing-price span { font-size: 16px; color: #64748b; font-weight: 400; }
+        .pricing-desc { color: #64748b; font-size: 14px; margin-bottom: 20px; }
         .pricing-features { list-style: none; margin: 24px 0; }
-        .pricing-features li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        
+        .pricing-features li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px; color: #cbd5e1; display: flex; align-items: center; gap: 10px; }
+        .pricing-features li::before { content: '✓'; color: #8b5cf6; font-weight: 700; flex-shrink: 0; }
+        .btn-pricing { width: 100%; justify-content: center; }
+
+        .stripe-note { text-align: center; color: #64748b; font-size: 12px; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
         .cta { padding: 100px 0; text-align: center; }
         .cta h2 { font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; margin-bottom: 20px; }
-        .cta p { color: #94a3b8; margin-bottom: 32px; }
-        
+        .cta p { color: #94a3b8; margin-bottom: 32px; font-size: 18px; }
+
         footer { padding: 40px 0; text-align: center; color: #64748b; border-top: 1px solid rgba(255,255,255,0.1); }
-        
+
         @media (max-width: 768px) {
             .hero h1 { font-size: 40px; }
+            .hero p { font-size: 16px; }
             .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .formats-grid { grid-template-columns: repeat(2,1fr); }
+            .section-header h2, .cta h2 { font-size: 36px; }
+            .try-it h2 { font-size: 32px; }
+            .pricing-price { font-size: 36px; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
@@ -74,24 +122,25 @@
             <div class="logo">RepurposeAI</div>
             <div class="nav-links">
                 <a href="#features">Features</a>
+                <a href="#try-it">Try It</a>
                 <a href="#pricing">Pricing</a>
             </div>
-            <a href="#pricing" class="btn btn-primary">Start Free</a>
+            <a href="#pricing" class="btn btn-primary" style="padding:10px 20px;font-size:14px;">Start Free</a>
         </div>
     </nav>
-    
+
     <section class="hero">
         <div class="container">
             <div class="hero-badge">🚀 Turn 1 piece of content into 10</div>
             <h1>One Content.<br><span>10x Reach.</span></h1>
             <p>AI-powered content repurposing. Turn one blog post into tweets, LinkedIn posts, newsletters, and videos in seconds.</p>
             <div class="hero-buttons">
-                <a href="#pricing" class="btn btn-primary">Start Free →</a>
+                <a href="#try-it" class="btn btn-primary">✨ Try Now — It's Free</a>
                 <a href="#features" class="btn btn-secondary">See How It Works</a>
             </div>
         </div>
     </section>
-    
+
     <section class="features" id="features">
         <div class="container">
             <div class="section-header">
@@ -108,60 +157,189 @@
             </div>
         </div>
     </section>
-    
+
+    <section class="try-it" id="try-it">
+        <div class="container try-it-inner">
+            <h2>✨ Try It Right Now</h2>
+            <p>Paste your content below and see the magic — powered by GPT-4o-mini</p>
+            <div class="try-form">
+                <div class="form-group">
+                    <label for="content-input">Your blog post, video script, or content</label>
+                    <textarea id="content-input" placeholder="Paste your content here... e.g. a blog post, podcast notes, video transcript, or any content you want to repurpose.">Building a successful startup requires more than just a great idea. You need relentless execution, a talented team, and the ability to adapt quickly to feedback. Most founders fail not because their product was bad, but because they gave up too early or ran out of resources before finding product-market fit.</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Output formats (select at least one)</label>
+                    <div class="formats-grid">
+                        <label class="format-chip selected" id="chip-tweets">
+                            <input type="checkbox" checked value="tweets" onchange="toggleChip(this)"> 🐦 Tweets
+                        </label>
+                        <label class="format-chip selected" id="chip-linkedin">
+                            <input type="checkbox" checked value="linkedin" onchange="toggleChip(this)"> 💼 LinkedIn
+                        </label>
+                        <label class="format-chip" id="chip-newsletter">
+                            <input type="checkbox" value="newsletter" onchange="toggleChip(this)"> 📧 Newsletter
+                        </label>
+                        <label class="format-chip" id="chip-video_script">
+                            <input type="checkbox" value="video_script" onchange="toggleChip(this)"> 🎬 Video Script
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-try" onclick="runRepurpose()" id="try-btn">⚡ Repurpose My Content</button>
+                <div class="loading" id="loading">
+                    <div class="loading-dot"></div>
+                    <div class="loading-dot"></div>
+                    <div class="loading-dot"></div>
+                    AI is repurposing your content...
+                </div>
+                <div class="error-msg" id="error-msg"></div>
+                <div class="results-box" id="results-box"></div>
+            </div>
+        </div>
+    </section>
+
     <section class="pricing" id="pricing">
         <div class="container">
             <div class="section-header"><h2>Simple Pricing</h2><p>Start free, upgrade when you scale</p></div>
             <div class="pricing-grid">
                 <div class="pricing-card">
-                    <h3>Free</h3>
-                    <div class="pricing-price">$0</div>
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-price">$0<span>/mo</span></div>
+                    <div class="pricing-desc">For creators just getting started</div>
                     <ul class="pricing-features">
-                        <li>5 repurposes/month</li>
-                        <li>All formats</li>
+                        <li>10 repurposes/month</li>
+                        <li>All 10 output formats</li>
                         <li>Basic support</li>
+                        <li>No credit card required</li>
                     </ul>
-                    <a href="#" class="btn btn-secondary" style="width:100%;justify-content:center;">Start Free</a>
+                    <a href="#" class="btn btn-secondary btn-pricing">Start Free</a>
+                    <div class="stripe-note">🔒 No payment needed</div>
                 </div>
                 <div class="pricing-card featured">
                     <div class="pricing-badge">Most Popular</div>
-                    <h3>Creator</h3>
+                    <div class="pricing-name">Creator</div>
                     <div class="pricing-price">$29<span>/mo</span></div>
+                    <div class="pricing-desc">For creators who mean business</div>
                     <ul class="pricing-features">
                         <li>Unlimited repurposes</li>
-                        <li>All formats</li>
+                        <li>All 10 output formats</li>
                         <li>Priority support</li>
                         <li>API access</li>
+                        <li>Bulk processing</li>
                     </ul>
-                    <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Start Free Trial</a>
+                    <a href="#" class="btn btn-primary btn-pricing">Get Creator →</a>
+                    <div class="stripe-note">💳 Powered by Stripe</div>
                 </div>
                 <div class="pricing-card">
-                    <h3>Pro</h3>
-                    <div class="pricing-price">$79<span>/mo</span></div>
+                    <div class="pricing-name">Pro</div>
+                    <div class="pricing-price">$99<span>/mo</span></div>
+                    <div class="pricing-desc">For teams and power users</div>
                     <ul class="pricing-features">
                         <li>Everything in Creator</li>
+                        <li>5 team seats</li>
                         <li>Bulk processing</li>
-                        <li>Team seats (5)</li>
                         <li>Custom templates</li>
+                        <li>Webhook integrations</li>
                     </ul>
-                    <a href="#" class="btn btn-secondary" style="width:100%;justify-content:center;">Start Free Trial</a>
+                    <a href="#" class="btn btn-secondary btn-pricing">Get Pro →</a>
+                    <div class="stripe-note">💳 Powered by Stripe</div>
                 </div>
             </div>
         </div>
     </section>
-    
+
     <section class="cta">
         <div class="container">
             <h2>Ready to 10x Your Reach?</h2>
             <p>Join 1,000+ creators already repurposing smarter.</p>
-            <a href="#" class="btn btn-primary">Start Free →</a>
+            <a href="#try-it" class="btn btn-primary">✨ Try It Free Right Now</a>
         </div>
     </section>
-    
+
     <footer>
         <div class="container">
-            <p>© 2026 RepurposeAI. Built with 🤖 OpenClaw</p>
+            <p>© 2026 RepurposeAI · Built with 🤖 OpenClaw</p>
         </div>
     </footer>
+
+    <script>
+        // API base URL — update after deployment
+        const API_BASE = window.location.hostname === 'localhost' || window.location.protocol === 'file:'
+            ? 'http://localhost:8000'
+            : 'https://repurposeai-api.onrender.com';
+
+        function toggleChip(input) {
+            const chip = document.getElementById('chip-' + input.value);
+            if (chip) {
+                chip.classList.toggle('selected', input.checked);
+            }
+        }
+
+        function getSelectedFormats() {
+            const formats = [];
+            document.querySelectorAll('.formats-grid input:checked').forEach(cb => formats.push(cb.value));
+            return formats;
+        }
+
+        async function runRepurpose() {
+            const content = document.getElementById('content-input').value.trim();
+            const formats = getSelectedFormats();
+            const resultsBox = document.getElementById('results-box');
+            const errorMsg = document.getElementById('error-msg');
+            const loading = document.getElementById('loading');
+            const tryBtn = document.getElementById('try-btn');
+
+            resultsBox.classList.remove('visible');
+            errorMsg.classList.remove('visible');
+
+            if (!content) {
+                errorMsg.textContent = 'Please enter some content to repurpose.';
+                errorMsg.classList.add('visible');
+                return;
+            }
+            if (formats.length === 0) {
+                errorMsg.textContent = 'Please select at least one output format.';
+                errorMsg.classList.add('visible');
+                return;
+            }
+
+            loading.classList.add('visible');
+            tryBtn.disabled = true;
+            tryBtn.style.opacity = '0.6';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/repurpose`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content,
+                        formats,
+                        user_id: 'landing-page-demo'
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'API error: ' + res.status);
+
+                let html = '';
+                for (const [fmt, text] of Object.entries(data.results)) {
+                    const emoji = { tweets: '🐦', linkedin: '💼', newsletter: '📧', video_script: '🎬' }[fmt] || '📄';
+                    const label = { tweets: 'Tweets', linkedin: 'LinkedIn Post', newsletter: 'Newsletter', video_script: 'Video Script' }[fmt] || fmt;
+                    html += `<div class="result-card"><h4>${emoji} ${label}</h4><pre>${escHtml(text)}</pre></div>`;
+                }
+                resultsBox.innerHTML = html;
+                resultsBox.classList.add('visible');
+            } catch (err) {
+                errorMsg.textContent = 'Something went wrong: ' + err.message + '. Make sure the API is running.';
+                errorMsg.classList.add('visible');
+            } finally {
+                loading.classList.remove('visible');
+                tryBtn.disabled = false;
+                tryBtn.style.opacity = '1';
+            }
+        }
+
+        function escHtml(str) {
+            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+    </script>
 </body>
 </html>

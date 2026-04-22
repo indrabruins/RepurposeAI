@@ -1,115 +1,78 @@
-# RepurposeAI 🎯
+# RepurposeAI - Content Repurposing Platform
 
-**One content → 10 formats. 10x your reach.**
+## What is RepurposeAI?
 
-AI-powered content repurposing tool. Turn one piece of content into tweets, LinkedIn posts, newsletters, and video scripts in seconds.
+Turn one piece of content into multiple formats for all platforms.
 
----
-
-## Quick Start
-
-### CLI
-```bash
-cd ~/work/ai-content-repurpose
-pip install -r requirements.txt
-python content_repurpose.py "Your content here" --formats tweets linkedin
-```
-
-### Web (Demo)
-```bash
-# Open in browser
-open index.html
-```
-
-### API Server
-```bash
-python api.py
-# API at http://localhost:8000
-# Docs at http://localhost:8000/docs
-```
-
----
+**One video → 10+ posts**
 
 ## Features
 
-| Format | Description |
-|--------|-------------|
-| 🐦 Tweets | 3-5 engaging tweet hooks |
-| 💼 LinkedIn | Professional post with CTA |
-| 📧 Newsletter | 2-3 paragraph summary |
-| 🎬 Video Script | 60-second video (hook + value + CTA) |
+### Supported Formats
+- Tweets (5-pack)
+- LinkedIn posts
+- Newsletters
+- Video scripts
+- Instagram captions
+- Facebook posts
+- TikTok ideas
+- YouTube descriptions
+- Podcast notes
+- Email sequences
+- Twitter threads
 
----
+### API
 
-## Project Structure
+```python
+import requests
 
+# Repurpose content
+response = requests.post("http://localhost:8000/api/repurpose", json={
+    "content": "Your blog post, video, or content here...",
+    "formats": ["tweets", "linkedin", "newsletter"],
+    "user_id": "user123"
+})
+
+print(response.json())
 ```
-ai-content-repurpose/
-├── index.html          # Web UI (demo)
-├── api.py              # FastAPI backend
-├── content_repurpose.py # CLI tool
-├── requirements.txt    # Python dependencies
-├── MARKETING.md        # Go-to-market strategy
-├── README.md           # This file
-└── output/             # Generated content
-```
 
----
+### Endpoints
 
-## Marketing Strategy
-
-See [MARKETING.md](./MARKETING.md) for:
-- Target market analysis
-- Pricing tiers
-- Go-to-market plan
-- Content calendar
-- Key metrics
-
----
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | / | API info |
+| GET | /health | Health check |
+| POST | /api/repurpose | Repurpose content |
+| GET | /api/history/{user_id} | Get history |
+| GET | /api/analytics/{user_id} | Usage analytics |
 
 ## Pricing
 
-| Tier | Price | Features |
+| Plan | Price | Features |
 |------|-------|----------|
-| Free | $0 | 5 repurposes/month |
-| Creator | $29/mo | Unlimited, all formats |
-| Pro | $79/mo | Bulk processing |
-| Agency | $199/mo | Team + white-label |
+| Free | $0 | 10 repurposes/month |
+| Pro | $29/mo | Unlimited, all formats |
+| Team | $99/mo | 5 seats, API |
+
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env
+# Add OPENAI_API_KEY to .env
+python3 api.py
+```
+
+## Deployment
+
+See `DEPLOY.md` for detailed deployment instructions.
+
+## Files
+
+- `api.py` - Main API
+- `landing.html` - Marketing page
+- `requirements.txt` - Dependencies
 
 ---
 
-## Tech Stack
-
-- **Backend:** FastAPI + Python
-- **AI:** OpenAI GPT-4 / Anthropic Claude
-- **Frontend:** HTML/CSS/JS (vanilla)
-- **Deployment:** Railway / Render / Vercel
-
----
-
-## Roadmap
-
-- [x] MVP (demo mode)
-- [ ] OpenAI integration
-- [ ] Direct social posting (Instagram, LinkedIn API)
-- [ ] Bulk processing
-- [ ] Team features
-- [ ] Analytics dashboard
-
----
-
-## Revenue Potential
-
-| Timeline | Users | MRR |
-|----------|-------|-----|
-| Month 1 | 50 | $500 |
-| Month 3 | 200 | $5K |
-| Month 6 | 500 | $25K |
-| Year 1 | 2K | $100K |
-
----
-
-## Contact
-
-Built with 🤖 by OpenClaw + Claude API  
-[Your Name] | [Your Email]
+*Version 2.0 - March 2026*
